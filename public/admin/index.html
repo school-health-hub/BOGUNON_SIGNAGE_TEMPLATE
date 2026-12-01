@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOGUNON SIGNAGE 관리자</title>
+<link rel="stylesheet" href="/admin/studio.css">
+<body>
+<main id="login-screen" class="login-screen">
+  <section class="login-card">
+    <div class="brand-mark" data-icon="screen"></div>
+    <p class="product">BOGUNON SIGNAGE</p>
+    <h1>콘텐츠 송출 스튜디오</h1>
+    <p id="setup-environment" class="muted">설치 환경을 확인하고 있습니다.</p>
+    <p class="muted">승인된 관리자 Google 계정으로 이용할 수 있습니다.</p>
+    <button id="sign-in" class="primary" type="button" disabled><span data-icon="login"></span>Google 계정으로 로그인</button>
+    <button id="switch-account" type="button" hidden>다른 계정으로 로그인</button>
+    <button id="retry-login" type="button" hidden>다시 시도</button>
+    <p id="admin-status" role="status">로그인을 준비하고 있습니다.</p>
+  </section>
+</main>
+<div id="workspace" class="studio" hidden>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark" id="school-logo" data-icon="screen"></div><div><strong id="board-label">BOGUNON SIGNAGE</strong><small><span id="school-label">학교 전자게시판</span></small></div></div>
+    <nav class="navigation" aria-label="관리자 메뉴">
+      <button data-view="home"><span data-icon="grid"></span><span>대시보드</span></button>
+      <button data-view="content"><span data-icon="library"></span><span>이미지 송출</span></button>
+      <button data-view="devices"><span data-icon="screen"></span><span>장치 관리</span></button>
+      <button data-view="help">도움말</button>
+      <button data-view="settings"><span data-icon="settings"></span><span>설정</span></button>
+    </nav>
+    <div class="account"><span id="account-profile"></span><button id="sign-out" type="button" hidden><span data-icon="logout"></span>로그아웃</button></div>
+  </aside>
+  <div class="canvas">
+    <header class="topbar"><div><time id="today"></time><h1 id="view-title" tabindex="-1">대시보드</h1></div><div class="topbar-meta"><span id="header-device" class="badge">장치 확인 중</span><span id="header-profile"></span></div></header>
+    <p id="management-status" class="status" role="status"></p>
+    <div id="management" hidden>
+      <section id="setup-wizard" class="card" hidden aria-labelledby="setup-title">
+        <p id="setup-progress"></p>
+        <h2 id="setup-title"></h2>
+        <p id="setup-instruction"></p>
+        <button id="setup-action" class="primary" type="button"></button>
+      </section>
+      <div data-panel="home" class="bento">
+        <section class="card broadcast">
+          <div class="broadcast-copy"><h2>현재 송출</h2><ul id="broadcast-status" class="device-list"></ul><h3>예약 송출 일정</h3><ul id="broadcast-schedule" class="device-list"></ul><div id="board-preview"></div>
+          <button type="button" class="primary" data-jump="content">이미지 송출 <span data-icon="arrow"></span></button></div>
+        </section>
+      </div>
+      <div data-panel="content" hidden>
+        <div class="quick-grid" aria-label="송출 모드">
+          <button class="quick rose" type="button" data-mode="newsletter"><span data-icon="library"></span>보건소식지</button>
+          <button class="quick mint" type="button" data-mode="external"><span data-icon="screen"></span><span id="external-card-name">외부 웹페이지</span></button>
+          <button class="quick peach" type="button" data-mode="promotion"><span data-icon="bell"></span>안내·홍보</button>
+        </div>
+        <section class="card">
+          <h2 id="mode-title">보건소식지</h2>
+          <form id="broadcast-form">
+            <div id="image-fields">
+              <label>PNG 또는 JPG 이미지 <input id="broadcast-files" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple></label>
+              <p class="muted">이미지를 끌어 순서를 바꾸고, 각 이미지의 재생 시간을 지정하세요.</p>
+              <ul id="broadcast-images" class="device-list"></ul>
+            </div>
+            <div id="exam-fields" hidden>
+              <p>설정에서 지정한 공개 HTTPS 페이지를 표시합니다. 미리보기에서 실제 화면과 개인정보 공개 여부를 확인하세요.</p>
+              <label><input id="exam-privacy" type="checkbox"> 미리보기가 정상 표시되고 공개할 수 있는 화면임을 확인했습니다.</label>
+              <p id="external-unconfigured"><button type="button" data-jump="settings">설정에서 외부 주소 등록</button></p>
+              <a id="external-check-link" target="_blank" rel="noopener noreferrer" hidden>원본 페이지 확인</a>
+            </div>
+            <fieldset id="schedule-fields" hidden>
+              <legend>예약 송출 · 한국 표준시</legend>
+              <label>시작 <input id="broadcast-start" type="datetime-local"></label>
+              <label>종료 <input id="broadcast-end" type="datetime-local"></label>
+              <p class="muted">시작을 비워 두면 즉시 전환합니다. 예약 종료 후 보건소식지로 복귀합니다.</p>
+            </fieldset>
+            <label>송출 장치 <select id="broadcast-target" required></select></label>
+            <button id="send-broadcast" type="submit" class="primary" disabled>송출</button>
+            <button id="return-broadcast" type="button">보건소식지로 즉시 복귀</button>
+          </form>
+        </section>
+      </div>
+      <div data-panel="devices" hidden>
+        <div class="bento device-bento">
+          <section class="card"><div class="section-head"><h2>등록 장치</h2><button id="refresh-devices" type="button">새로고침</button></div><ul id="devices" class="device-list"></ul><p id="publish-target" class="muted"></p></section>
+          <section class="card"><h2>장치 등록</h2><p><a href="/player" target="_blank" rel="noopener">플레이어 열기</a></p><form id="device-editor">
+            <label>사이니지 연결 코드 <input name="code" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required></label>
+            <label>장치 이름 <input name="deviceName" placeholder="중앙현관 게시판" required maxlength="80"></label>
+            <label>모델 <input name="model" placeholder="예: Samsung QM55B" maxlength="80"></label>
+            <label>위치 <input name="location" required maxlength="80"></label>
+            <label>방향 <select name="orientation"><option value="portrait">세로</option><option value="landscape">가로</option></select></label>
+            <button class="primary">연결하기</button>
+          </form><p id="device-code" role="status"></p></section>
+          <section class="card"><h2>장치별 송출 이력</h2><ul id="dispatch-history" class="timeline"></ul></section>
+        </div>
+      </div>
+      <div data-panel="help" hidden><section class="card">
+        <h2>전자게시판 도움말</h2>
+        <details><summary>처음 시작하기</summary><p>관리자로 승인받은 뒤 학교 이름과 게시판 정보를 저장하세요. 사이니지에서 <a href="/player">플레이어</a>를 열고 장치 관리에서 연결한 다음 첫 이미지를 송출하세요.</p></details>
+        <details><summary>보건소식지 송출하기</summary><p>이미지 송출에서 보건소식지를 선택하세요. PNG·JPG를 추가하고 순서와 시간, 장치를 지정해 송출하세요.</p></details>
+        <details><summary>외부 웹페이지 송출하기</summary><p>설정에 공개 HTTPS 주소를 저장하세요. 미리보기에서 화면과 개인정보를 확인한 뒤 외부 웹페이지 모드를 송출하세요. 연결 거부 화면이 뜨면 페이지 운영자에게 삽입 허용을 문의하세요.</p></details>
+        <details><summary>안내·홍보 예약하기</summary><p>안내·홍보에서 이미지와 장치를 고르고 한국 표준시로 시작·종료 시각을 입력하세요. 종료하면 보건소식지로 돌아갑니다.</p></details>
+        <details><summary>새로운 사이니지 연결하기</summary><p>새 장치에서 플레이어를 열고, 화면의 6자리 코드를 장치 관리에 입력하세요.</p></details>
+        <details><summary>연결이 끊겼을 때 해결하기</summary><p>사이니지가 인터넷에 연결됐는지와 플레이어 주소를 확인하세요. 새 코드가 보이면 관리자에서 다시 연결하세요.</p></details>
+        <details><summary>관리자 변경하기</summary><p>새 관리자가 Google로 로그인하면 학교 Firebase 담당자가 해당 UID와 이메일을 승인합니다. 이전 담당자의 승인은 필요에 따라 해제하세요.</p></details>
+        <details><summary>프로그램 업데이트하기</summary><p>학교의 배포 담당자가 변경 내용을 검토한 뒤 학교 저장소의 기본 브랜치에 반영합니다. Vercel의 새 배포가 성공하면 동일한 주소에서 열 수 있습니다.</p></details>
+      </section></div>
+      <div data-panel="settings" hidden><section class="card">
+        <h2>학교와 게시판 설정</h2>
+        <form id="school-settings">
+          <fieldset id="setup-school-fields"><legend>학교 정보</legend>
+          <label>학교 이름 <input name="schoolName" required maxlength="80"></label>
+          <label>학교 로고 <input name="logo" type="file" accept="image/png,image/jpeg"></label>
+          <label><input name="removeLogo" type="checkbox"> 기존 로고 삭제</label>
+          </fieldset>
+          <fieldset id="setup-board-fields"><legend>전자게시판 정보</legend>
+          <label>전자게시판 이름 <input name="boardName" required maxlength="80"></label>
+          <label>새 장치 기본 방향 <select name="orientation"><option value="portrait">세로</option><option value="landscape">가로</option></select></label>
+          <label>외부 페이지 표시 이름 <input name="externalName" required maxlength="80"></label>
+          <label>외부 페이지 주소 <input name="externalUrl" type="url" maxlength="512" placeholder="https://example.org/display"></label>
+          <button id="try-external" type="button">외부 페이지 미리보기</button>
+          <div id="external-test"></div>
+          <p class="muted">미리보기가 비어 있거나 연결 거부가 표시되면 페이지 소유자에게 iframe 허용을 문의하세요. 외부 로그인이 필요한 페이지는 지원하지 않습니다.</p>
+          </fieldset>
+          <button id="save-school-settings" class="primary" type="submit">설정 저장</button>
+        </form>
+        <p id="runtime-status"></p><p><a href="/player">사이니지 플레이어</a> · <a href="/q">기기 진단</a></p>
+      </section></div>
+    </div>
+  </div>
+</div>
+<script defer src="/admin/login.js?v=template-2" data-api="/signage-api.js?v=template-2" data-studio="/admin/studio.js?v=template-2" data-management="/admin/manage.js?v=template-2"></script>
+</body>
+</html>

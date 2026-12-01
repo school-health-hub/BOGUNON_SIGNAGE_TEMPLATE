@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/q", "destination": "/q/index.html" },
+    { "source": "/player", "destination": "/player/index.html" },
+    { "source": "/api/:_signage_namespace(admin|player)/:_signage_path+", "destination": "/api/signage" }
+  ],
+  "headers": [
+    { "source": "/q/ping.json", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ],
+  "crons": [{ "path": "/api/cleanup", "schedule": "0 18 * * *" }],
+  "functions": { "api/**/*.mjs": { "maxDuration": 60 } }
+}

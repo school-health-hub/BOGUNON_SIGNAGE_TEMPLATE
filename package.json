@@ -1,0 +1,22 @@
+{
+  "name": "bogunon-signage-template",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server/start.mjs",
+    "test": "node scripts/check-static.mjs && node --test server/*.test.mjs",
+    "test:browser": "node scripts/browser-check.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "13.10.0",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "playwright-core": "^1.65.1"
+  }
+}

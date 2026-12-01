@@ -1,0 +1,13 @@
+.env*
+!.env.example
+.vercel/
+node_modules/
+.next/
+.cache/
+.tmp/
+artifacts/
+.firebase/
+firebase-debug*.log
+*-debug.log
+playwright-report/
+test-results/

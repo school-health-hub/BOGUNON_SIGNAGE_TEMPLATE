@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOGUNON SIGNAGE 플레이어</title>
+<link rel="stylesheet" href="/ui.css?v=pairing-1">
+<body class="player">
+<div class="frame" id="display-layout"><div id="display-header" class="display-note" hidden></div><img id="slide" alt=""><div id="display-footer" class="display-note" hidden></div><p id="slide-count" role="status">플레이어를 준비하고 있습니다.</p></div>
+<iframe id="exam-display" title="외부 웹페이지" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+<section id="device-registration" aria-label="장치 연결" hidden>
+  <h1>장치 연결 코드</h1>
+  <p id="connection-code" aria-live="polite"></p>
+  <p id="pairing-status" role="status">연결 코드를 준비하고 있습니다.</p>
+</section>
+<script src="/slides.js"></script>
+<script src="/signage-api.js"></script>
+<script src="/player/release-cache.js"></script>
+<script src="/player/layout.js"></script>
+<script src="/player/player.js?v=pairing-1"></script>
+</body>
+</html>
